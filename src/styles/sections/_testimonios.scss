@@ -1,0 +1,320 @@
+@use '../variables' as *;
+
+/* ═══════════════════════════════════════════════
+   TESTIMONIOS SECTION
+═══════════════════════════════════════════════ */
+.testimonios {
+    width: 100%;
+    background-color: $navy;
+    padding: 4rem 0;
+
+    &__header {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+    }
+
+    &__label {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    &__title {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: $white;
+        margin: 0;
+
+        &--orange {
+            color: $orange;
+        }
+    }
+
+    &__slider-wrapper {
+        width: 100%;
+        position: relative;
+        padding: 0rem 2rem 0rem 2rem; // Headroom for the avatar top overlap
+    }
+
+    &__slider {
+        position: relative;
+        height: 380px;
+        max-width: 1200px;
+        margin: 0 auto;
+        overflow: visible; // Allow the avatar to peek out vertically
+        // Apply the fade mask ONLY to the horizontal axis by using a separate container logic if needed, 
+        // but for now, let's ensure the mask doesn't clip the top/bottom by making the container taller.
+        mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    // ── Arrow buttons ────────────────────────────
+    &__arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: color 0.2s;
+
+        &:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        &--left {
+            left: 0;
+        }
+
+        &--right {
+            right: 0;
+        }
+    }
+
+    // ── Dots ─────────────────────────────────────
+    &__dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: transparent;
+        cursor: pointer;
+        transition: background 0.3s, border-color 0.3s, transform 0.2s;
+        padding: 0;
+
+        &:hover {
+            border-color: $white;
+            transform: scale(1.2);
+        }
+
+        &--active {
+            background: $orange;
+            border-color: $orange;
+        }
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   TESTIMONIO CARD – positioned slider
+═══════════════════════════════════════════════ */
+.testimonio-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    pointer-events: auto;
+
+    background-color: #1A243D;
+    border-radius: 20px;
+    padding: 3rem 1.5rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+    box-sizing: border-box;
+    overflow: visible;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    &__avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: #0B1119;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__texto {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    &__cliente {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: $orange;
+    }
+
+    &.tslide--center {
+        width: 360px;
+        aspect-ratio: 1.4;
+        max-width: 85vw;
+        height: auto;
+        border-radius: 20px;
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        z-index: 5;
+    }
+
+    // ── Left ─────────────────────────────────────
+    &.tslide--left {
+        width: 320px;
+        aspect-ratio: 1.4;
+        max-width: 70vw;
+        height: auto;
+        transform: translate(calc(-50% - 320px), -50%) scale(0.95);
+        opacity: 0.5;
+        z-index: 3;
+    }
+
+    // ── Right ────────────────────────────────────
+    &.tslide--right {
+        width: 320px;
+        aspect-ratio: 1.4;
+        max-width: 70vw;
+        height: auto;
+        transform: translate(calc(-50% + 320px), -50%) scale(0.95);
+        opacity: 0.5;
+        z-index: 3;
+    }
+
+    // ── Hidden (Emerge Point) ────────────────────
+    &.tslide--hidden {
+        width: 320px;
+        aspect-ratio: 1.4;
+        max-width: 70vw;
+        height: auto;
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0;
+        z-index: 1;
+    }
+}
+
+/* ── Testimonios: responsive ─────────────────── */
+@media (max-width: 768px) {
+    .testimonios {
+        padding: 3rem 0;
+    }
+
+    .testimonios__header {
+        padding: 0 1.5rem;
+
+    }
+
+    .testimonios__title {
+        font-size: clamp(2.2rem, 7.5vw, 2.8rem);
+    }
+
+    .testimonios__slider-wrapper {
+        padding: 0rem 0.5rem 2rem 0.5rem; // Headroom for mobile
+    }
+
+    .testimonios__slider {
+        max-height: 520px; // Very generous height to prevent any possible clipping
+        overflow: visible;
+        mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    }
+
+    .testimonio-card {
+        height: auto;
+        padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+
+        &__texto {
+            font-size: 0.84rem;
+            line-height: 1.55;
+            padding: 0rem .5rem 0rem .5rem;
+        }
+
+        &__cliente {
+            font-size: 0.84rem;
+        }
+
+        &.tslide--center {
+            width: 85vw;
+            z-index: 5;
+        }
+
+        &.tslide--left {
+            width: 75vw;
+            transform: translate(calc(-50% - 62vw), -50%) scale(0.9);
+            opacity: 0.55;
+            z-index: 3;
+        }
+
+        &.tslide--right {
+            width: 75vw;
+            transform: translate(calc(-50% + 62vw), -50%) scale(0.9);
+            opacity: 0.55;
+            z-index: 3;
+        }
+
+        &.tslide--hidden {
+            width: 75vw;
+            transform: translate(-50%, -50%) scale(0.85);
+            opacity: 0;
+            z-index: 1;
+        }
+    }
+
+    .testimonios__arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .testimonio-card {
+        height: auto;
+        min-height: 200px;
+        padding: 2.8rem 1.2rem 1.2rem;
+
+        &.tslide--center {
+            width: 88vw;
+        }
+
+        &.tslide--left,
+        &.tslide--right {
+            opacity: 0.3;
+        }
+    }
+}
+
+@media (max-width: 360px) {
+    .testimonio-card {
+        height: auto;
+        min-height: 180px;
+
+        &.tslide--center {
+            width: 90vw;
+        }
+
+        &.tslide--left,
+        &.tslide--right {
+            opacity: 0.25;
+        }
+    }
+}

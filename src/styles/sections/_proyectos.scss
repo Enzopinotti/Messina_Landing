@@ -1,0 +1,409 @@
+@use '../variables' as *;
+
+/* ═══════════════════════════════════════════════
+   PROYECTOS SECTION
+═══════════════════════════════════════════════ */
+.proyectos {
+    width: 100%;
+    background-color: $navy;
+    padding: 0;
+
+    // ── Above the fold wrapper ──────────────────
+    &__above-fold {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0rem 0 3rem 0;
+    }
+
+    &__header {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem 2rem 1rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+
+    }
+
+    &__label {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    &__title {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: $white;
+        margin: 0;
+
+        &--orange {
+            color: $orange;
+        }
+    }
+
+    &__subtitle {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.65;
+        margin: 0;
+        max-width: 500px;
+    }
+
+    // ── Slider ───────────────────────────────────
+    &__slider-wrapper {
+        width: 100%;
+        position: relative;
+        padding: 0 2rem;
+    }
+
+    &__slider {
+        position: relative;
+        height: 370px;
+        max-width: 1200px;
+        margin: 0 auto;
+        overflow: hidden;
+        mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    // ── Arrow buttons ────────────────────────────
+    &__arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: color 0.2s;
+
+        &:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        &--left {
+            left: 0;
+        }
+
+        &--right {
+            right: 0;
+        }
+    }
+
+    // ── Dots ─────────────────────────────────────
+    &__dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: transparent;
+        cursor: pointer;
+        transition: background 0.3s, border-color 0.3s, transform 0.2s;
+        padding: 0;
+
+        &:hover {
+            border-color: $white;
+            transform: scale(1.2);
+        }
+
+        &--active {
+            background: $orange;
+            border-color: $orange;
+        }
+    }
+
+    // ── CTA ──────────────────────────────────────
+    &__cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 2.5rem 2rem 0 2rem;
+        flex-wrap: wrap;
+    }
+
+    &__cta-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+    }
+
+    &__cta-btn {
+        font-size: 0.82rem;
+        padding: 0.5rem 1rem;
+        gap: 0.5rem;
+    }
+
+    // ── Quote (below the fold) ────────────────────
+    &__quote {
+        background-color: $navy;
+        padding: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 4rem;
+    }
+
+    &__quote-text {
+        font-size: clamp(1.4rem, 3vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.1;
+        text-align: center;
+        max-width: 700px;
+        margin: 0;
+        background: linear-gradient(to right, #11A0FF, #EB8223);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+
+        // ── Scroll-triggered reveal ──────────────────
+        transform: translateY(24px);
+        opacity: 0;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.in-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   PROYECTO SLIDE – positioned transitions
+═══════════════════════════════════════════════ */
+.proyecto-slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    pointer-events: auto;
+
+    overflow: hidden !important;
+    border-radius: 24px !important;
+    mask-image: radial-gradient(white, black); // Standard 
+    -webkit-mask-image: -webkit-radial-gradient(white, black); // Fixes many border-radius/overflow bugs
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+
+    img {
+        border-radius: 24px !important;
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        border-radius: 24px !important;
+        object-fit: cover;
+        display: block;
+    }
+
+    // ── Center (active slide) ────────────────────
+    &.slide--center {
+        width: 600px;
+        max-width: 85vw;
+        aspect-ratio: 1.7;
+        height: auto;
+        border-radius: 24px !important;
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        z-index: 5;
+        pointer-events: auto;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); // Add shadow to center slide for premium feel
+    }
+
+    // ── Left (previous slide) ────────────────────
+    &.slide--left {
+        width: 440px;
+        max-width: 70vw;
+        aspect-ratio: 1.57; // 440/280
+        height: auto;
+        transform: translate(calc(-50% - 380px), -50%) scale(0.9);
+        opacity: 0.6;
+        z-index: 3;
+    }
+
+    // ── Right (next slide) ───────────────────────
+    &.slide--right {
+        width: 440px;
+        max-width: 70vw;
+        aspect-ratio: 1.57; // 440/280
+        height: auto;
+        transform: translate(calc(-50% + 380px), -50%) scale(0.9);
+        opacity: 0.6;
+        z-index: 3;
+    }
+
+    // ── Hidden slides (emerge point) ─────────────
+    &.slide--hidden {
+        width: 440px;
+        max-width: 70vw;
+        aspect-ratio: 1.57; // 440/280
+        height: auto;
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0;
+        z-index: 1;
+    }
+}
+
+/* ── Proyectos: responsive ──────────────────── */
+@media (max-width: 768px) {
+    .proyectos__above-fold {
+        min-height: auto;
+        padding: 3rem 0 2rem 0;
+    }
+
+    .proyectos__header {
+        padding: 0 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .proyectos__title {
+        font-size: clamp(2.2rem, 7.5vw, 2.8rem);
+    }
+
+    .proyectos__subtitle {
+        font-size: 0.88rem;
+    }
+
+    .proyectos__slider-wrapper {
+        padding: 0 0.5rem;
+    }
+
+    .proyectos__slider {
+        height: 280px;
+        max-width: 100%;
+        mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    }
+
+    .proyecto-slide {
+        &.slide--center {
+            width: 80vw;
+            height: auto;
+            aspect-ratio: 1.5;
+            z-index: 5;
+        }
+
+        &.slide--left {
+            width: 70vw;
+            height: auto;
+            aspect-ratio: 1.57;
+            transform: translate(calc(-50% - 70vw), -50%) scale(0.9);
+            opacity: 0.5;
+            z-index: 3;
+        }
+
+        &.slide--right {
+            width: 70vw;
+            height: auto;
+            aspect-ratio: 1.57;
+            transform: translate(calc(-50% + 70vw), -50%) scale(0.9);
+            opacity: 0.5;
+            z-index: 3;
+        }
+
+        &.slide--hidden {
+            width: 70vw;
+            height: auto;
+            aspect-ratio: 1.57;
+            transform: translate(-50%, -50%) scale(0.85);
+            opacity: 0;
+            z-index: 1;
+        }
+    }
+
+    .proyectos__arrow {
+        display: none;
+    }
+
+    .proyectos__cta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        padding: 2rem 1.5rem 0;
+        gap: 1rem;
+    }
+
+    .proyectos__quote {
+        padding: 2.5rem;
+    }
+
+    .proyectos__quote-text {
+        font-size: clamp(1.1rem, 4vw, 1.4rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .proyecto-slide {
+        &.slide--center {
+            width: 85vw;
+            height: 260px;
+        }
+
+        &.slide--left {
+            width: 55vw;
+            height: 170px;
+            transform: translate(calc(-50% - 45vw), -50%) scale(0.85);
+            opacity: 0.4;
+        }
+
+        &.slide--right {
+            width: 55vw;
+            height: 170px;
+            transform: translate(calc(-50% + 45vw), -50%) scale(0.85);
+            opacity: 0.4;
+        }
+    }
+
+    .proyectos__quote {
+        padding: 2.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .proyecto-slide {
+        &.slide--center {
+            width: 68vw;
+            height: 155px;
+        }
+
+        &.slide--left {
+            width: 58vw;
+            height: 130px;
+            transform: translate(calc(-50% - 46vw), -50%) scale(0.85);
+        }
+
+        &.slide--right {
+            width: 58vw;
+            height: 130px;
+            transform: translate(calc(-50% + 46vw), -50%) scale(0.85);
+        }
+    }
+}

@@ -1,0 +1,45 @@
+@use 'variables' as *;
+@use 'fonts';
+@use 'layout';
+
+// ── Section styles ─────────────────────────────
+@use 'sections/hero';
+@use 'sections/nosotros';
+@use 'sections/servicios';
+@use 'sections/ventajas';
+@use 'sections/proyectos';
+@use 'sections/testimonios';
+@use 'sections/footer';
+
+:root {
+    font-family: $font-family;
+    line-height: 1.5;
+    font-weight: 400;
+    color: $white;
+    background-color: $navy;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+    overflow-x: clip;
+    width: 100%;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: $navy;
+    color: $white;
+    overflow-x: clip;
+    width: 100%;
+}
